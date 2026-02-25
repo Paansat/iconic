@@ -1,0 +1,27 @@
+<div class="products-container">
+  <div class="header-section">
+    <h1>Our Products</h1>
+    <p class="subtitle">Discover our amazing collection</p>
+  </div>
+  
+  <div class="card-grid">
+    @for (item of products; track item.id){
+      <div class="product-card">
+        <div class="image-container">
+          <img src="{{item.image}}" class="product-image" alt="{{item.title}}">
+          <div class="overlay">
+            <a [routerLink]="['/singleview', item.id]" class="view-btn">View Details</a>
+          </div>
+        </div>
+        <div class="card-content">
+          <h5 class="product-title">{{item.title}}</h5>
+          <div class="price-section">
+            <span class="price-label">Price:</span>
+            <span class="price">{{item.price | currency}}</span>
+          </div>
+          <p class="product-timestamp">Available now</p>
+        </div>
+      </div>
+    }
+  </div>
+</div>
